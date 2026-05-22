@@ -29,6 +29,9 @@
                 <div class="error">{{ $errors->first('email') }}</div>
             @endif
         </form>
+        <p style="margin-top: 15px;">
+        <a href="/forgot-password" style="color: #3498db; font-size: 12px;">¿Olvidaste tu contraseña?</a>
+    </p>
         
         <p style="margin-top: 20px; font-size: 12px; color: #888;">Acceso restringido a personal autorizado.</p>
     </div>

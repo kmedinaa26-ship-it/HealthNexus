@@ -14,6 +14,13 @@ use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\RHController;
 use App\Http\Controllers\CitasController;
 use App\Http\Controllers\MedicamentosController;
+use App\Http\Controllers\PasswordResetController;
+
+// Rutas de recuperación de contraseña
+Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('password.request');
+Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->name('password.email');
+Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])->name('password.update');
 
 Route::middleware('audit.log')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
